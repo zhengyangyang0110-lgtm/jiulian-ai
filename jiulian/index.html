@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN" class="static">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k+JJdhshgqtQ0+unCVGv4QWU8KUyq1+HAB2NvJP6jKo=' 'sha256-7vGZlEn2I9AiMr+4QyT/ETu6y+1eV+GOMZvpM8XINlc=' 'wasm-unsafe-eval' blob: https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://cdn.sanity.io; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob:; connect-src 'self' data: blob: https://5oiotfzo.apicdn.sanity.io https://cdn.sanity.io https://cloudflareinsights.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    <script>
+      // (scripts run: the plain-HTML version of the page, for a visit without them, stays hidden; style.css, .static)
+      document.documentElement.classList.remove('static')
+    </script>
+    <script>
+      // Right after a deploy, a visitor can get a page asking for a file the server doesn't have (yet, or any
+      // more) and be left on a blank page (2026-11-02). If one of the site's files fails: drop what the
+      // browser kept of it, wait a moment and reload, a few times at most.
+      ;(function () {
+        var KEY = 'asset-retries'
+        var failed = false
+        addEventListener(
+          'error',
+          function (e) {
+            var url = e.target && (e.target.src || e.target.href)
+            if (!url || String(url).indexOf('/assets/') < 0 || failed) return
+            failed = true
+            var tries
+            try {
+              tries = Number(sessionStorage.getItem(KEY)) || 0
+              if (tries >= 5) return
+              sessionStorage.setItem(KEY, tries + 1)
+            } catch (_) {
+              return
+            }
+            var again = function () {
+              setTimeout(function () {
+                location.reload()
+              }, 1000 + tries * 1500)
+            }
+            fetch(url, { cache: 'reload' }).then(again, again)
+          },
+          true,
+        )
+        addEventListener('load', function () {
+          try {
+            if (!failed) sessionStorage.removeItem(KEY)
+          } catch (_) {}
+        })
+      })()
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>九炼成炉学AI · 学习方法图鉴</title>
+<meta name="description" content="从规划到复盘，探索九种可以动手尝试的学习方法。"><link rel="icon" href="/favicon.svg">
+    <link rel="preload" href="/fonts/eurostile-bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/models/cartoon-figure.glb" as="fetch" crossorigin media="(min-width: 641px)" />
+    <link rel="preload" href="/models/cartoon-figure-mobile.glb" as="fetch" crossorigin media="(max-width: 640px)" />
+    
+    
+    <!-- his maps fetched as data, as the model: decoded into bitmaps away from the page's thread (gl/Avatar.ts); as images, these were downloaded a second time (2026-11-12) -->
+    <script type="module" crossorigin src="/assets/index-Bm8S1T2T.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/three-DiNeHIfD.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Brkv9-6H.css">
+  
+  <style>.nav .logo{width:auto;white-space:nowrap;color:inherit;font-size:clamp(16px,2vw,28px);letter-spacing:-.045em}.study-mark{font:bold clamp(48px,12vw,190px)/1 sans-serif}.about-mark{align-items:center;justify-content:center}</style></head>
+  <body>
+    <a class="skip-link" href="#content">跳至内容</a>
+    <div class="loader" aria-hidden="true"><canvas></canvas></div>
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <header class="nav">
+      <div class="nav-left">
+        <a class="logo" href="/" aria-label="九炼成炉学AI"><strong>九炼成炉学AI</strong></a>
+        <div class="clocks">
+          <p class="clock"><span class="grey">北京时间</span><span data-tz="Asia/Shanghai">--:--</span><span class="grey" data-ampm="Asia/Shanghai"></span></p>
+          
+        </div>
+      </div>
+      <div class="nav-right">
+        <nav class="links" aria-label="Navigation">
+          <a href="/" data-home>学习图鉴</a>
+          <a href="/about" data-open="about">关于</a>
+          <a href="/clients" data-open="clients">方法索引</a>
+          <a href="/contact" data-open="contact">练习入口</a>
+        </nav>
+        <button class="sound" type="button" aria-pressed="true">
+          <span class="sound-label">声音开</span>
+          <span class="chip wave" aria-hidden="true"><span class="chip-icon"><svg viewBox="0 0 20 24" width="19" height="23"><path /></svg></span></span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="filters" aria-label="Filter works"></nav>
+
+    <aside class="brands" aria-label="Selected clients">
+      <p class="grey brands-label">学习方法</p>
+      <ul class="brand-logos"></ul>
+    </aside>
+
+    <footer class="foot">
+      <p class="copyright grey"><span data-year>2026</span> © 九炼成炉学AI</p>
+      <div class="scroll-hint"><p class="grey">滚动探索</p></div>
+      <div class="worlds"></div>
+    </footer>
+    <div class="worlds-switch"></div>
+
+    <main id="content" tabindex="-1">
+      <div class="page-text"><h1>九炼成炉学AI</h1><p>学习方法图鉴</p><ul><li><a href="/projects/plan">拆解目标</a> — 先写下本周想解决的一个问题，再把它拆成三件可以在二十分钟内完成的小事。</li><li><a href="/projects/connect">绘制概念图</a> — 合上课本，写出三个核心概念。用箭头连接它们，并给每条连线写下一句解释。</li><li><a href="/projects/recall">主动回忆</a> — 把笔记翻过去，用自己的话回答三个问题。打开笔记，只补上刚才遗漏的部分。</li><li><a href="/projects/space">间隔复习</a> — 在下一次学习开始前，先回答上次留下的问题。根据回忆难度调整下一次复习的间隔。</li><li><a href="/projects/explore">一题多解</a> — 选一道已经会做的题，换一种方法求解。比较两种方法分别利用了哪些条件。</li><li><a href="/projects/explain">讲给别人听</a> — 试着向刚接触这个概念的人解释它。把讲不清楚的那一句圈出来，再回到材料里寻找答案。</li><li><a href="/projects/reflect">记录错因</a> — 重做一道错题，标出第一次偏离正确思路的位置。为下次遇到同类题写一句提醒。</li><li><a href="/projects/practise">限时练习</a> — 选择一组同主题的问题，设定合适的时限。结束后分别记录用时和需要重新思考的步骤。</li><li><a href="/projects/review">每周回看</a> — 找出本周最有帮助的一次练习，写下原因。把这个做法放进下周的第一项学习安排。</li></ul></div>
+      <p class="route-status" role="status"></p>
+      <div class="overlays"></div>
+    </main>
+    <canvas id="gl-front" aria-hidden="true"></canvas>
+    <div class="edge-blur edge-top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="edge-rgb"></i><i class="edge-rgb"></i></div>
+    <div class="edge-blur edge-bottom" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="edge-rgb"></i><i class="edge-rgb"></i></div>
+    <!-- the page's colours pulled apart under the edges' blur on 关于 and 方法索引 (style.css, .edge-rgb) -->
+    <svg class="edge-filters" width="0" height="0" aria-hidden="true">
+      <filter id="edge-rgb-near" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feColorMatrix in="SourceGraphic" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r" />
+        <feOffset in="r" dy="-1.5" result="rs" />
+        <feMerge result="red"><feMergeNode in="r" /><feMergeNode in="rs" /></feMerge>
+        <feColorMatrix in="SourceGraphic" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="green" />
+        <feColorMatrix in="SourceGraphic" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b" />
+        <feOffset in="b" dy="1.5" result="bs" />
+        <feMerge result="blue"><feMergeNode in="b" /><feMergeNode in="bs" /></feMerge>
+        <feBlend in="red" in2="green" mode="screen" result="rg" />
+        <feBlend in="rg" in2="blue" mode="screen" />
+      </filter>
+      <filter id="edge-rgb-far" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feColorMatrix in="SourceGraphic" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r" />
+        <feOffset in="r" dy="-3" result="rs" />
+        <feMerge result="red"><feMergeNode in="r" /><feMergeNode in="rs" /></feMerge>
+        <feColorMatrix in="SourceGraphic" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="green" />
+        <feColorMatrix in="SourceGraphic" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b" />
+        <feOffset in="b" dy="3" result="bs" />
+        <feMerge result="blue"><feMergeNode in="b" /><feMergeNode in="bs" /></feMerge>
+        <feBlend in="red" in2="green" mode="screen" result="rg" />
+        <feBlend in="rg" in2="blue" mode="screen" />
+      </filter>
+    </svg>
+
+    
+  </body>
+</html>
