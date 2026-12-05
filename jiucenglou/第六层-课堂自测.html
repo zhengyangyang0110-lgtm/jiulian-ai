@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第六层 · 课堂自测</title>
+<style>
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0;color:#252f29;background:#f7f4ec;font:17px/1.65 "PingFang SC","Microsoft YaHei",sans-serif}
+main {max-width:780px;margin:auto;padding:32px 20px 70px}
+header {border-top:4px solid #884438;padding-top:14px}
+h1,h2,legend,.score {font-family:"Songti SC","STSong",serif}
+h1 {margin:6px 0;font-size:clamp(30px,7vw,46px);line-height:1.25}
+h2 {margin:32px 0 14px;font-size:23px;color:#744336}
+p {margin:5px 0 12px}
+a {color:#315c45;text-underline-offset:3px}
+#result {margin:22px 0 12px;padding:18px 20px;background:#e8eee4;border-left:4px solid #3d6049}
+#result h2 {margin:0;font-size:19px;color:#31543c}
+.score {font-size:34px;font-weight:bold}
+#progress {position:sticky;top:0;background:#f7f4ec;border-bottom:1px solid #c7c1b3;padding:8px 0;z-index:1}
+fieldset {min-width:0;margin:20px 0;padding:0 0 18px;border:0;border-bottom:1px solid #d7d1c2;scroll-margin-top:58px}
+legend {font-size:19px;font-weight:bold;margin-bottom:7px}
+label {display:flex;align-items:baseline;gap:10px;padding:8px 12px;margin:5px 0;background:#fffdf8;border:1px solid #cfcac0;border-radius:6px;cursor:pointer}
+label:has(input:checked) {background:#e8eee4;border-color:#56745d}
+input {accent-color:#385b44}
+button {font:inherit;border:1px solid #36543d;background:#36543d;color:white;border-radius:5px;padding:8px 17px;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible {outline:3px solid #966b37;outline-offset:2px}
+.feedback {margin-top:10px;padding-left:12px;border-left:3px solid #899d83}
+.feedback p {font-size:15px}
+.feedback.miss {border-color:#973d30}
+.feedback.miss strong {color:#833728}
+#missed a {display:inline-block;margin-right:10px}
+@media(max-width:480px){main{padding:20px 14px 56px}}
+</style></head><body><main>
+<header><a href="./#day6">返回第六层笔记</a><h1>第六层 · 课堂自测</h1><p>12 月 5 日 · 20 道单选题 · 每题 5 分</p></header>
+<section id="result" aria-live="polite" tabindex="-1" hidden><h2 id="mode"></h2><div class="score" id="score"></div><p id="stats"></p><p id="missed" hidden></p><button type="button" id="retry">自己重新答题</button></section>
+<div id="progress" role="status"></div>
+<form id="quiz"><h2>数字人口播与工具</h2>
+<fieldset id="q1" data-key="B"><legend>1. 想知道哪个克隆音平台最像自己的声音，怎样试听比较合适？</legend>
+<label><input type="radio" required name="q1" value="A"><span>A. 让每个平台各读一篇不同的文章</span></label>
+<label><input type="radio" required name="q1" value="B"><span>B. 用自己的声音样本，让各平台读同一段文案</span></label>
+<label><input type="radio" required name="q1" value="C"><span>C. 只试听各平台首页的推荐音色</span></label>
+<div class="feedback" hidden><strong></strong><p>样本和文案相同，才容易听出平台对自己音色的还原差异。　<a href="./#day6-note-1">回看第一札</a></p></div></fieldset>
+<fieldset id="q2" data-key="C"><legend>2. 已经做好一段自己的配音，在飞影里选什么让数字人跟着它对口型？</legend>
+<label><input type="radio" required name="q2" value="A"><span>A. 图片生成</span></label>
+<label><input type="radio" required name="q2" value="B"><span>B. 默认平台配音</span></label>
+<label><input type="radio" required name="q2" value="C"><span>C. 音频驱动</span></label>
+<div class="feedback" hidden><strong></strong><p>在“去创作”里选择音频驱动，再上传已试听的配音。　<a href="./#day6-note-1">回看第一札</a></p></div></fieldset>
+<fieldset id="q3" data-key="A"><legend>3. 账号里有三个数字人，怎样让 AI 选中这次要用的那一个？</legend>
+<label><input type="radio" required name="q3" value="A"><span>A. 指定目标形象的素材 ID</span></label>
+<label><input type="radio" required name="q3" value="B"><span>B. 只写视频的导出时长</span></label>
+<label><input type="radio" required name="q3" value="C"><span>C. 把三个形象都改成同一个名字</span></label>
+<div class="feedback" hidden><strong></strong><p>素材 ID 能明确指向目标形象，避免选到其他人物。　<a href="./#day6-note-2">回看第二札</a></p></div></fieldset>
+<fieldset id="q4" data-key="C"><legend>4. 台词前专门写一行“文案”，有什么用？</legend>
+<label><input type="radio" required name="q4" value="A"><span>A. 设定视频方向</span></label>
+<label><input type="radio" required name="q4" value="B"><span>B. 让声音自动变大</span></label>
+<label><input type="radio" required name="q4" value="C"><span>C. 区分要朗读的台词和制作指令</span></label>
+<div class="feedback" hidden><strong></strong><p>把文案单列，配音时就能只朗读正文。　<a href="./#day6-note-2">回看第二札</a></p></div></fieldset>
+<fieldset id="q5" data-key="B"><legend>5. 一条数字人口播已验收，下次还想用同一形象和音色，适合把什么存成 Skill？</legend>
+<label><input type="radio" required name="q5" value="A"><span>A. 只存上一次成片的标题</span></label>
+<label><input type="radio" required name="q5" value="B"><span>B. 默认形象、音色和生成、下载、验片的步骤</span></label>
+<label><input type="radio" required name="q5" value="C"><span>C. 只存当天的排队时间</span></label>
+<div class="feedback" hidden><strong></strong><p>固定可复用的步骤，再换入新文案，就能制作下一条。　<a href="./#day6-note-2">回看第二札</a></p></div></fieldset>
+<fieldset id="q6" data-key="A"><legend>6. 把自己的口播 Skill 上传到 GitHub 私有仓库前，应先检查什么？</legend>
+<label><input type="radio" required name="q6" value="A"><span>A. 仓库可见性，以及待提交文件里是否含有密钥</span></label>
+<label><input type="radio" required name="q6" value="B"><span>B. 手机屏幕是不是横屏</span></label>
+<label><input type="radio" required name="q6" value="C"><span>C. 录音文件是不是放在桌面</span></label>
+<div class="feedback" hidden><strong></strong><p>先确认仓库权限，同时把密钥排除在提交内容之外。　<a href="./#day6-note-3">回看第三札</a></p></div></fieldset>
+<fieldset id="q7" data-key="B"><legend>7. 老师已经给出直播录制工具的明确需求，课堂用哪个模式让 Codex 持续制作？</legend>
+<label><input type="radio" required name="q7" value="A"><span>A. 播放器预览模式</span></label>
+<label><input type="radio" required name="q7" value="B"><span>B. 目标模式</span></label>
+<label><input type="radio" required name="q7" value="C"><span>C. 音频驱动模式</span></label>
+<div class="feedback" hidden><strong></strong><p>课堂把明确的交付要求设为目标，在项目里查看进行中的任务。　<a href="./#day6-note-3">回看第三札</a></p></div></fieldset>
+<h2>剪辑与素材</h2>
+<fieldset id="q8" data-key="C"><legend>8. 口播讲到“沙县鸡腿饭”时，切入一段饭菜实拍。这段镜头属于什么？</legend>
+<label><input type="radio" required name="q8" value="A"><span>A. 主讲人的 A-roll</span></label>
+<label><input type="radio" required name="q8" value="B"><span>B. 背景音乐 BGM</span></label>
+<label><input type="radio" required name="q8" value="C"><span>C. 补充镜头 B-roll</span></label>
+<div class="feedback" hidden><strong></strong><p>饭菜实拍把台词里提到的食物展示给观众，是 B-roll。　<a href="./#day6-note-4">回看第四札</a></p></div></fieldset>
+<fieldset id="q9" data-key="A"><legend>9. 剪辑时，要查“这句话从第几秒开始、到第几秒结束”，最该打开哪个文件？</legend>
+<label><input type="radio" required name="q9" value="A"><span>A. SRT 字幕文件</span></label>
+<label><input type="radio" required name="q9" value="B"><span>B. 封面图片</span></label>
+<label><input type="radio" required name="q9" value="C"><span>C. 音效清单</span></label>
+<div class="feedback" hidden><strong></strong><p>SRT 将每条字幕与起止时间配对，可用来安排镜头。　<a href="./#day6-note-4">回看第四札</a></p></div></fieldset>
+<fieldset id="q10" data-key="B"><legend>10. 试听时吉他背景音乐盖住了口播，第一步怎样调整？</legend>
+<label><input type="radio" required name="q10" value="A"><span>A. 提高背景音乐音量</span></label>
+<label><input type="radio" required name="q10" value="B"><span>B. 降低背景音乐音量</span></label>
+<label><input type="radio" required name="q10" value="C"><span>C. 把口播字幕移到画面上方</span></label>
+<div class="feedback" hidden><strong></strong><p>这条视频靠人声讲述，先把背景音乐调到不影响听清台词。　<a href="./#day6-note-4">回看第四札</a></p></div></fieldset>
+<fieldset id="q11" data-key="C"><legend>11. 给 AI 一条参考片和一段自己的口播，两份材料分别起什么作用？</legend>
+<label><input type="radio" required name="q11" value="A"><span>A. 参考片提供新台词，自己的口播只提供配色</span></label>
+<label><input type="radio" required name="q11" value="B"><span>B. 两份材料都只用于确定导出尺寸</span></label>
+<label><input type="radio" required name="q11" value="C"><span>C. 参考片提供节奏和版式，自己的口播提供成片内容</span></label>
+<div class="feedback" hidden><strong></strong><p>参考片帮助确定风格，成片仍按自己的素材和讲述来剪。　<a href="./#day6-note-5">回看第五札</a></p></div></fieldset>
+<fieldset id="q12" data-key="A"><legend>12. Remotion 预览里有张多余的卡片，怎样提修改意见最清楚？</legend>
+<label><input type="radio" required name="q12" value="A"><span>A. 标出卡片出现的秒数或帧号，请 AI 删掉，再回到那里复看</span></label>
+<label><input type="radio" required name="q12" value="B"><span>B. 只说“再好看一点”</span></label>
+<label><input type="radio" required name="q12" value="C"><span>C. 先换掉整条片的所有素材</span></label>
+<div class="feedback" hidden><strong></strong><p>时间或帧号能定位到同一个画面，修改后也方便核对。　<a href="./#day6-note-5">回看第五札</a></p></div></fieldset>
+<fieldset id="q13" data-key="B"><legend>13. 素材审看时，封面标题遮住了小屋店员的脸。课堂给的修改意见是什么？</legend>
+<label><input type="radio" required name="q13" value="A"><span>A. 把标题加粗</span></label>
+<label><input type="radio" required name="q13" value="B"><span>B. 移动标题，让人脸完整露出</span></label>
+<label><input type="radio" required name="q13" value="C"><span>C. 把文字放大到铺满画面</span></label>
+<div class="feedback" hidden><strong></strong><p>现场反馈针对文字位置，目的是让观众能看清人物。　<a href="./#day6-note-6">回看第六札</a></p></div></fieldset>
+<fieldset id="q14" data-key="C"><legend>14. 绘画示范把鱼头、鹿角、鸟翅组合成一种新动物，用了哪种方法？</legend>
+<label><input type="radio" required name="q14" value="A"><span>A. 夸张法</span></label>
+<label><input type="radio" required name="q14" value="B"><span>B. 改变场景法</span></label>
+<label><input type="radio" required name="q14" value="C"><span>C. 重组法</span></label>
+<div class="feedback" hidden><strong></strong><p>把不同动物的局部组合成新形象，就是重组。　<a href="./#day6-note-6">回看第六札</a></p></div></fieldset>
+<h2>选题、封面与发布</h2>
+<fieldset id="q15" data-key="A"><legend>15. 歌手账号想发现“哪首老歌最近又火了”，工作台该优先关注哪类信息？</legend>
+<label><input type="radio" required name="q15" value="A"><span>A. 热门音乐榜和同类演出视频</span></label>
+<label><input type="radio" required name="q15" value="B"><span>B. 软件版本更新公告</span></label>
+<label><input type="radio" required name="q15" value="C"><span>C. 摄影器材价格榜</span></label>
+<div class="feedback" hidden><strong></strong><p>热门音乐和演出视频都能为选歌提供线索。　<a href="./#day6-note-7">回看第七札</a></p></div></fieldset>
+<fieldset id="q16" data-key="C"><legend>16. 想让观众第一眼看到封面上的歌手，哪种明暗处理更合适？</legend>
+<label><input type="radio" required name="q16" value="A"><span>A. 提亮所有背景装饰</span></label>
+<label><input type="radio" required name="q16" value="B"><span>B. 把歌手的脸压到画面最暗处</span></label>
+<label><input type="radio" required name="q16" value="C"><span>C. 让人物明亮清楚，适当压暗背景</span></label>
+<div class="feedback" hidden><strong></strong><p>主体比背景醒目时，观众更容易先注意到歌手。　<a href="./#day6-note-7">回看第七札</a></p></div></fieldset>
+<fieldset id="q17" data-key="B"><legend>17. 封面里有几张纸在人物身前，另几张在身后。这个设计主要增强什么？</legend>
+<label><input type="radio" required name="q17" value="A"><span>A. 声音的层次</span></label>
+<label><input type="radio" required name="q17" value="B"><span>B. 画面的空间纵深</span></label>
+<label><input type="radio" required name="q17" value="C"><span>C. 视频的播放帧率</span></label>
+<div class="feedback" hidden><strong></strong><p>元素之间的遮挡让平面图有了前景、中景和背景。　<a href="./#day6-note-7">回看第七札</a></p></div></fieldset>
+<fieldset id="q18" data-key="A"><legend>18. 《大梦》的切片已做好 3:4 竖版封面。按当晚作业，还要补哪一种？</legend>
+<label><input type="radio" required name="q18" value="A"><span>A. 4:3 横版封面</span></label>
+<label><input type="radio" required name="q18" value="B"><span>B. 1:1 正方形封面</span></label>
+<label><input type="radio" required name="q18" value="C"><span>C. 9:16 竖版封面</span></label>
+<div class="feedback" hidden><strong></strong><p>课堂要求在竖版之外再做一张同风格的 4:3 横版，并检查裁切。　<a href="./#day6-note-8">回看第八札</a></p></div></fieldset>
+<fieldset id="q19" data-key="C"><legend>19. 给《董小姐》弹唱视频选话题，哪一组同时含有宽泛词和精准词？</legend>
+<label><input type="radio" required name="q19" value="A"><span>A. 民谣、音乐</span></label>
+<label><input type="radio" required name="q19" value="B"><span>B. 弹唱、吉他弹唱</span></label>
+<label><input type="radio" required name="q19" value="C"><span>C. 民谣、董小姐</span></label>
+<div class="feedback" hidden><strong></strong><p>“民谣”指音乐类型，“董小姐”指这一次演唱的具体歌曲。　<a href="./#day6-note-8">回看第八札</a></p></div></fieldset>
+<fieldset id="q20" data-key="B"><legend>20. 抖音和小红书的发布页都已填好，课堂流程的最后一步是什么？</legend>
+<label><input type="radio" required name="q20" value="A"><span>A. 让两个页面各执行一次定时刷新</span></label>
+<label><input type="radio" required name="q20" value="B"><span>B. 本人核对成片、封面、文案和声明，再点击发布</span></label>
+<label><input type="radio" required name="q20" value="C"><span>C. 重新生成一段克隆音</span></label>
+<div class="feedback" hidden><strong></strong><p>在两个平台都完成最后检查后，再由本人确认发布。　<a href="./#day6-note-8">回看第八札</a></p></div></fieldset>
+<button type="submit" id="submit">交卷并查看成绩</button></form>
+</main>
+<script>
+const form = document.querySelector('#quiz');
+const fields = Array.from(form.querySelectorAll('fieldset'));
+const result = document.querySelector('#result');
+const progress = document.querySelector('#progress');
+const submit = document.querySelector('#submit');
+const missed = document.querySelector('#missed');
+const pointsPerQuestion = 5;
+
+function updateProgress() {
+  const answered = form.querySelectorAll('input:checked').length;
+  progress.textContent = '已答 ' + answered + ' / ' + fields.length + ' 题';
+}
+
+function grade(mode) {
+  const wrong = [];
+  for (const [index, field] of fields.entries()) {
+    const choice = field.querySelector('input:checked');
+    const correct = field.querySelector('input[value="' + field.dataset.key + '"]');
+    const right = choice === correct;
+    if (!right) wrong.push(index + 1);
+    const feedback = field.querySelector('.feedback');
+    feedback.classList.toggle('miss', !right);
+    feedback.querySelector('strong').textContent = (right ? '答对了。' : '所选 ' + choice.value + '。') + '正确答案为 ' + correct.nextElementSibling.textContent;
+    feedback.hidden = false;
+    field.disabled = true;
+  }
+  const hits = fields.length - wrong.length;
+  document.querySelector('#mode').textContent = mode;
+  document.querySelector('#score').textContent = (hits * pointsPerQuestion) + ' / ' + (fields.length * pointsPerQuestion) + ' 分';
+  document.querySelector('#stats').textContent = '答对 ' + hits + ' 题，答错 ' + wrong.length + ' 题，正确率 ' + Math.round(hits / fields.length * 100) + '%';
+  missed.replaceChildren();
+  missed.hidden = wrong.length === 0;
+  for (const num of wrong) {
+    const link = document.createElement('a');
+    link.href = '#q' + num;
+    link.textContent = '错题 ' + num;
+    missed.append(link);
+  }
+  progress.textContent = '已交卷 · 共 ' + fields.length + ' 题，逐题答案与解析见下方';
+  result.hidden = false;
+  submit.hidden = true;
+}
+form.addEventListener('change', updateProgress);
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!form.reportValidity()) return;
+  grade('本次自测成绩');
+  result.focus();
+  result.scrollIntoView({block:'start'});
+});
+document.querySelector('#retry').addEventListener('click', () => {
+  form.reset();
+  for (const field of fields) {
+    field.disabled = false;
+    field.querySelector('.feedback').hidden = true;
+  }
+  result.hidden = true;
+  submit.hidden = false;
+  updateProgress();
+  fields[0].querySelector('input').focus();
+  window.scrollTo(0, 0);
+});
+
+const automaticAttempt = ["B", "C", "A", "C", "B", "A", "B", "C", "A", "B", "C", "A", "B", "C", "A", "C", "B", "A", "C", "B"];
+for (const [index, answer] of automaticAttempt.entries()) {
+  fields[index].querySelector('input[value="' + answer + '"]').checked = true;
+}
+grade('自动作答成绩');
+</script></body></html>
