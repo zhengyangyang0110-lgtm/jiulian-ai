@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第七层 · 课堂自测</title>
+<style>
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0;color:#252f29;background:#f7f4ec;font:17px/1.65 "PingFang SC","Microsoft YaHei",sans-serif}
+main {max-width:780px;margin:auto;padding:32px 20px 70px}
+header {border-top:4px solid #884438;padding-top:14px}
+h1,h2,legend,.score {font-family:"Songti SC","STSong",serif}
+h1 {margin:6px 0;font-size:clamp(30px,7vw,46px);line-height:1.25}
+h2 {margin:32px 0 14px;font-size:23px;color:#744336}
+p {margin:5px 0 12px}
+a {color:#315c45;text-underline-offset:3px}
+#result {margin:22px 0 12px;padding:18px 20px;background:#e8eee4;border-left:4px solid #3d6049}
+#result h2 {margin:0;font-size:19px;color:#31543c}
+.score {font-size:34px;font-weight:bold}
+#progress {position:sticky;top:0;background:#f7f4ec;border-bottom:1px solid #c7c1b3;padding:8px 0;z-index:1}
+fieldset {min-width:0;margin:20px 0;padding:0 0 18px;border:0;border-bottom:1px solid #d7d1c2;scroll-margin-top:58px}
+legend {font-size:19px;font-weight:bold;margin-bottom:7px}
+label {display:flex;align-items:baseline;gap:10px;padding:8px 12px;margin:5px 0;background:#fffdf8;border:1px solid #cfcac0;border-radius:6px;cursor:pointer}
+label:has(input:checked) {background:#e8eee4;border-color:#56745d}
+input {accent-color:#385b44}
+button {font:inherit;border:1px solid #36543d;background:#36543d;color:white;border-radius:5px;padding:8px 17px;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible {outline:3px solid #966b37;outline-offset:2px}
+.feedback {margin-top:10px;padding-left:12px;border-left:3px solid #899d83}
+.feedback p {font-size:15px}
+.feedback.miss {border-color:#973d30}
+.feedback.miss strong {color:#833728}
+#missed a {display:inline-block;margin-right:10px}
+@media(max-width:480px){main{padding:20px 14px 56px}}
+</style></head><body><main>
+<header><a href="./#day7">返回第七层笔记</a><h1>第七层 · 课堂自测</h1><p>12 月 6 日 · 20 道单选题 · 每题 5 分</p></header>
+<section id="result" aria-live="polite" tabindex="-1" hidden><h2 id="mode"></h2><div class="score" id="score"></div><p id="stats"></p><p id="missed" hidden></p><button type="button" id="retry">自己重新答题</button></section>
+<div id="progress" role="status"></div>
+<form id="quiz"><h2>音乐小游戏</h2>
+<fieldset id="q1" data-key="A"><legend>1. 音乐舞台能正常玩，只是背景偏灰。这次应该告诉 AI 改哪一层？</legend>
+<label><input type="radio" required name="q1" value="A"><span>A. 视觉层</span></label>
+<label><input type="radio" required name="q1" value="B"><span>B. 交互层</span></label>
+<label><input type="radio" required name="q1" value="C"><span>C. 数据与素材层</span></label>
+<div class="feedback" hidden><strong></strong><p>舞台的明暗和配色属于视觉层。说明想改哪块背景，就能保留已经调好的玩法。　<a href="./#day7-note-1">回看第一札</a></p></div></fieldset>
+<fieldset id="q2" data-key="C"><legend>2. 把配件拖到角色身上，角色便加入合奏。这条规则属于哪一层？</legend>
+<label><input type="radio" required name="q2" value="A"><span>A. 视觉层</span></label>
+<label><input type="radio" required name="q2" value="B"><span>B. 数据与素材层</span></label>
+<label><input type="radio" required name="q2" value="C"><span>C. 交互层</span></label>
+<div class="feedback" hidden><strong></strong><p>拖动是玩家的操作，加入合奏是游戏对操作的回应，两者构成交互。　<a href="./#day7-note-1">回看第一札</a></p></div></fieldset>
+<fieldset id="q3" data-key="B"><legend>3. 准备把自己录的鸟叫换进原曲，第一步查什么？</legend>
+<label><input type="radio" required name="q3" value="A"><span>A. 舞台背景的尺寸</span></label>
+<label><input type="radio" required name="q3" value="B"><span>B. 原音轨的格式、速度和长度</span></label>
+<label><input type="radio" required name="q3" value="C"><span>C. 角色图片的颜色</span></label>
+<div class="feedback" hidden><strong></strong><p>新采样要能接上其他声部。课堂先查原音轨规格，再剪鸟叫、放进游戏试听。　<a href="./#day7-note-1">回看第一札</a></p></div></fieldset>
+<fieldset id="q4" data-key="A"><legend>4. 音乐游戏第一次在自己的电脑上打开，怎样给后面的改动留个比较依据？</legend>
+<label><input type="radio" required name="q4" value="A"><span>A. 先玩原版，记住拖动后的声音和画面</span></label>
+<label><input type="radio" required name="q4" value="B"><span>B. 先换掉全部角色，再听合奏</span></label>
+<label><input type="radio" required name="q4" value="C"><span>C. 先改节奏，再猜原版听起来怎样</span></label>
+<div class="feedback" hidden><strong></strong><p>试玩原版后，再换一个素材，就能听出或看出这次修改带来的变化。　<a href="./#day7-note-1">回看第一札</a></p></div></fieldset>
+<h2>电子琴与手机试玩</h2>
+<fieldset id="q5" data-key="C"><legend>5. 怎样检查鼠标和电脑键盘都能弹这架电子琴？</legend>
+<label><input type="radio" required name="q5" value="A"><span>A. 只用鼠标依次点完所有琴键</span></label>
+<label><input type="radio" required name="q5" value="B"><span>B. 看界面上是否画了键盘图标</span></label>
+<label><input type="radio" required name="q5" value="C"><span>C. 分别用两种方式弹同一段“1、2、3、1”</span></label>
+<div class="feedback" hidden><strong></strong><p>用同一段旋律试两种操作，可以核对每一个动作是否触发预期的音。　<a href="./#day7-note-2">回看第二札</a></p></div></fieldset>
+<fieldset id="q6" data-key="B"><legend>6. 电子琴点按能出声，想用手在空中弹，浏览器需要哪项权限？</legend>
+<label><input type="radio" required name="q6" value="A"><span>A. 定位</span></label>
+<label><input type="radio" required name="q6" value="B"><span>B. 摄像头</span></label>
+<label><input type="radio" required name="q6" value="C"><span>C. 通知</span></label>
+<div class="feedback" hidden><strong></strong><p>隔空弹奏依靠摄像头读取手的位置和移动。　<a href="./#day7-note-2">回看第二札</a></p></div></fieldset>
+<fieldset id="q7" data-key="A"><legend>7. 把电脑上的琴改成手机版，怎样减少手指误按相邻琴键？</legend>
+<label><input type="radio" required name="q7" value="A"><span>A. 加宽琴键的触控区</span></label>
+<label><input type="radio" required name="q7" value="B"><span>B. 缩小所有琴键</span></label>
+<label><input type="radio" required name="q7" value="C"><span>C. 把屏幕亮度调高</span></label>
+<div class="feedback" hidden><strong></strong><p>手指需要比鼠标指针更大的点按区域，改完可以连按相邻两键试听。　<a href="./#day7-note-2">回看第二札</a></p></div></fieldset>
+<fieldset id="q8" data-key="B"><legend>8. 在国内版 WorkBuddy 新建部署任务时，怎样指定要上线的那架琴？</legend>
+<label><input type="radio" required name="q8" value="A"><span>A. 提交一张琴键截图</span></label>
+<label><input type="radio" required name="q8" value="B"><span>B. 粘贴项目文件夹路径并写明项目名</span></label>
+<label><input type="radio" required name="q8" value="C"><span>C. 只说“帮我上线一个乐器”</span></label>
+<div class="feedback" hidden><strong></strong><p>课堂在 Finder 找到项目并复制路径，让部署任务能定位到已经做好的版本。　<a href="./#day7-note-2">回看第二札</a></p></div></fieldset>
+<fieldset id="q9" data-key="C"><legend>9. iPhone 上已经用 Safari 打开电子琴，怎样下次从主屏幕进入？</legend>
+<label><input type="radio" required name="q9" value="A"><span>A. 把网页截图设为壁纸</span></label>
+<label><input type="radio" required name="q9" value="B"><span>B. 把网址改成琴的名字</span></label>
+<label><input type="radio" required name="q9" value="C"><span>C. 在分享菜单选“添加到主屏幕”</span></label>
+<div class="feedback" hidden><strong></strong><p>添加后，主屏幕会出现入口。点开图标再弹一次，就能验证它指向自己的作品。　<a href="./#day7-note-2">回看第二札</a></p></div></fieldset>
+<h2>手机桌宠与触屏乐器</h2>
+<fieldset id="q10" data-key="A"><legend>10. 老师布置的手机桌宠或触屏乐器作业，最后要交什么？</legend>
+<label><input type="radio" required name="q10" value="A"><span>A. 能在手机打开、当场试玩的链接</span></label>
+<label><input type="radio" required name="q10" value="B"><span>B. 角色或乐器的设计草图</span></label>
+<label><input type="radio" required name="q10" value="C"><span>C. 介绍作品的文字提纲</span></label>
+<div class="feedback" hidden><strong></strong><p>作业要让别人拿起手机就能玩，点按或滑动后能看到、听到作品的回应。　<a href="./#day7-note-mobile">回看随堂作业</a></p></div></fieldset>
+<fieldset id="q11" data-key="C"><legend>11. 希望点小魔女的“摸摸头”后角色自然眨眼，应该把按钮接到什么？</legend>
+<label><input type="radio" required name="q11" value="A"><span>A. 角色的静态封面</span></label>
+<label><input type="radio" required name="q11" value="B"><span>B. 抽卡的文字提示</span></label>
+<label><input type="radio" required name="q11" value="C"><span>C. 对应的眨眼动作短动画</span></label>
+<div class="feedback" hidden><strong></strong><p>课堂先把每个动作做成短动画，再分别接到按钮上，方便逐个试玩和修改。　<a href="./#day7-note-mobile">回看随堂作业</a></p></div></fieldset>
+<fieldset id="q12" data-key="B"><legend>12. 课堂的触屏吉他怎样换和弦再弹响？</legend>
+<label><input type="radio" required name="q12" value="A"><span>A. 左手划弦，右手调背景</span></label>
+<label><input type="radio" required name="q12" value="B"><span>B. 左边点选和弦，右边划弦</span></label>
+<label><input type="radio" required name="q12" value="C"><span>C. 左右手同时点同一个和弦</span></label>
+<div class="feedback" hidden><strong></strong><p>左侧选择要弹的和弦，右侧的划动触发声音。保持划法不变就能比较两个和弦。　<a href="./#day7-note-mobile">回看随堂作业</a></p></div></fieldset>
+<h2>工作台与机器人配网</h2>
+<fieldset id="q13" data-key="C"><legend>13. 虚拟乐队已经试用过，想让下次打开工作台就能找到它，怎么做？</legend>
+<label><input type="radio" required name="q13" value="A"><span>A. 每次重新搜索 GitHub</span></label>
+<label><input type="radio" required name="q13" value="B"><span>B. 把当前对话清空</span></label>
+<label><input type="radio" required name="q13" value="C"><span>C. 把项目固定到工作台侧边栏</span></label>
+<div class="feedback" hidden><strong></strong><p>工作区里的对话用于试项目，侧边栏可以留下常用项目的入口。　<a href="./#day7-note-3">回看第三札</a></p></div></fieldset>
+<fieldset id="q14" data-key="A"><legend>14. 课堂上用手机搜索、绑定机器人前，按提示要打开哪两项？</legend>
+<label><input type="radio" required name="q14" value="A"><span>A. 蓝牙和定位</span></label>
+<label><input type="radio" required name="q14" value="B"><span>B. 手电筒和相机闪光灯</span></label>
+<label><input type="radio" required name="q14" value="C"><span>C. 录屏和屏幕旋转</span></label>
+<div class="feedback" hidden><strong></strong><p>先让机器人开机，打开手机的蓝牙和定位，再按小程序提示扫码绑定。　<a href="./#day7-note-3">回看第三札</a></p></div></fieldset>
+<fieldset id="q15" data-key="B"><legend>15. 给课堂里的小机器人配网，应选哪个 Wi-Fi 频段？</legend>
+<label><input type="radio" required name="q15" value="A"><span>A. 仅 5 GHz</span></label>
+<label><input type="radio" required name="q15" value="B"><span>B. 2.4 GHz</span></label>
+<label><input type="radio" required name="q15" value="C"><span>C. 仅 6 GHz</span></label>
+<div class="feedback" hidden><strong></strong><p>课堂设备使用 2.4 GHz 网络。用手机热点时，也要选择兼容该频段的设置。　<a href="./#day7-note-3">回看第三札</a></p></div></fieldset>
+<h2>机器人与门店知识库</h2>
+<fieldset id="q16" data-key="C"><legend>16. 机器人听到你说“小咪”，最先接收声音的是哪个部件？</legend>
+<label><input type="radio" required name="q16" value="A"><span>A. 扬声器</span></label>
+<label><input type="radio" required name="q16" value="B"><span>B. 屏幕</span></label>
+<label><input type="radio" required name="q16" value="C"><span>C. 麦克风</span></label>
+<div class="feedback" hidden><strong></strong><p>麦克风接收人声。扬声器播放声音，屏幕显示信息。　<a href="./#day7-note-4">回看第四札</a></p></div></fieldset>
+<fieldset id="q17" data-key="A"><legend>17. 按课堂步骤接好语音控制后，先看哪两盏指示灯是否变绿？</legend>
+<label><input type="radio" required name="q17" value="A"><span>A. CLI 和桥接</span></label>
+<label><input type="radio" required name="q17" value="B"><span>B. 电量和屏幕亮度</span></label>
+<label><input type="radio" required name="q17" value="C"><span>C. 麦克风和扬声器</span></label>
+<div class="feedback" hidden><strong></strong><p>控制台里的 CLI 和桥接都亮绿后，课堂才开始用简短的语音指令试连接。　<a href="./#day7-note-4">回看第四札</a></p></div></fieldset>
+<fieldset id="q18" data-key="B"><legend>18. 想检查机器人是否真的读到了本店酒水单，哪种测试最合适？</legend>
+<label><input type="radio" required name="q18" value="A"><span>A. 让它随便推荐一首歌</span></label>
+<label><input type="radio" required name="q18" value="B"><span>B. 问一款酒每杯多少钱，把回答与原单核对</span></label>
+<label><input type="radio" required name="q18" value="C"><span>C. 问它能否连上互联网</span></label>
+<div class="feedback" hidden><strong></strong><p>选酒水单里有确定答案的商品，把商品名、杯或打等单位和价格一项项对回原文。　<a href="./#day7-note-4">回看第四札</a></p></div></fieldset>
+<fieldset id="q19" data-key="C"><legend>19. 课堂实测中，小喵被问到“龙舌兰日出多少钱一杯”时，实际怎样回答？</legend>
+<label><input type="radio" required name="q19" value="A"><span>A. 报出了酒水单上的价格</span></label>
+<label><input type="radio" required name="q19" value="B"><span>B. 给出了两种杯型的报价</span></label>
+<label><input type="radio" required name="q19" value="C"><span>C. 表示查不到价格</span></label>
+<div class="feedback" hidden><strong></strong><p>学员表示酒水单里有这一项，但机器人当时没有报出可核对的价格。　<a href="./#day7-note-4">回看第四札</a></p></div></fieldset>
+<fieldset id="q20" data-key="A"><legend>20. 发出“把颜色调成红色”的指令后，怎样判断手机灯光联动的实际效果？</legend>
+<label><input type="radio" required name="q20" value="A"><span>A. 逐台看已加入的手机屏幕有没有变红</span></label>
+<label><input type="radio" required name="q20" value="B"><span>B. 只要一台变红就记全班成功</span></label>
+<label><input type="radio" required name="q20" value="C"><span>C. 只看指令有没有发出去</span></label>
+<div class="feedback" hidden><strong></strong><p>课堂上有的屏幕变红，有的没变。逐台观察才能知道哪些手机响应了。　<a href="./#day7-note-4">回看第四札</a></p></div></fieldset>
+<button type="submit" id="submit">交卷并查看成绩</button></form>
+</main>
+<script>
+const form = document.querySelector('#quiz');
+const fields = Array.from(form.querySelectorAll('fieldset'));
+const result = document.querySelector('#result');
+const progress = document.querySelector('#progress');
+const submit = document.querySelector('#submit');
+const missed = document.querySelector('#missed');
+const pointsPerQuestion = 5;
+
+function updateProgress() {
+  const answered = form.querySelectorAll('input:checked').length;
+  progress.textContent = '已答 ' + answered + ' / ' + fields.length + ' 题';
+}
+
+function grade(mode) {
+  const wrong = [];
+  for (const [index, field] of fields.entries()) {
+    const choice = field.querySelector('input:checked');
+    const correct = field.querySelector('input[value="' + field.dataset.key + '"]');
+    const right = choice === correct;
+    if (!right) wrong.push(index + 1);
+    const feedback = field.querySelector('.feedback');
+    feedback.classList.toggle('miss', !right);
+    feedback.querySelector('strong').textContent = (right ? '答对了。' : '所选 ' + choice.value + '。') + '正确答案为 ' + correct.nextElementSibling.textContent;
+    feedback.hidden = false;
+    field.disabled = true;
+  }
+  const hits = fields.length - wrong.length;
+  document.querySelector('#mode').textContent = mode;
+  document.querySelector('#score').textContent = (hits * pointsPerQuestion) + ' / ' + (fields.length * pointsPerQuestion) + ' 分';
+  document.querySelector('#stats').textContent = '答对 ' + hits + ' 题，答错 ' + wrong.length + ' 题，正确率 ' + Math.round(hits / fields.length * 100) + '%';
+  missed.replaceChildren();
+  missed.hidden = wrong.length === 0;
+  for (const num of wrong) {
+    const link = document.createElement('a');
+    link.href = '#q' + num;
+    link.textContent = '错题 ' + num;
+    missed.append(link);
+  }
+  progress.textContent = '已交卷 · 共 ' + fields.length + ' 题，逐题答案与解析见下方';
+  result.hidden = false;
+  submit.hidden = true;
+}
+form.addEventListener('change', updateProgress);
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!form.reportValidity()) return;
+  grade('本次自测成绩');
+  result.focus();
+  result.scrollIntoView({block:'start'});
+});
+document.querySelector('#retry').addEventListener('click', () => {
+  form.reset();
+  for (const field of fields) {
+    field.disabled = false;
+    field.querySelector('.feedback').hidden = true;
+  }
+  result.hidden = true;
+  submit.hidden = false;
+  updateProgress();
+  fields[0].querySelector('input').focus();
+  window.scrollTo(0, 0);
+});
+
+const automaticAttempt = ["A", "C", "B", "A", "C", "B", "A", "B", "C", "A", "C", "B", "C", "A", "B", "C", "A", "B", "C", "A"];
+for (const [index, answer] of automaticAttempt.entries()) {
+  fields[index].querySelector('input[value="' + answer + '"]').checked = true;
+}
+grade('自动作答成绩');
+</script></body></html>
